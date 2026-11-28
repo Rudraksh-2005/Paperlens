@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0e6">
+  <meta name="description" content="PaperLens – Summarize multiple research papers, extract key findings and metrics, compare similarity networks, and generate structured literature review reports in your browser.">
+  <meta property="og:title" content="PaperLens – Automatic Research Paper Summarization &amp; Report Generation">
+  <meta property="og:description" content="Upload PDF, Word, or text research papers to generate structured summaries, side-by-side comparisons, and exportable reports.">
+  <meta property="og:type" content="website">
+  <title>PaperLens – Automatic Research Paper Summarization &amp; Report Generation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='10' fill='%23f6f0e6'/%3E%3Crect x='7' y='6' width='15' height='22' rx='3' stroke='%23261f18' stroke-width='2'/%3E%3Cpath d='M11 12h7M11 16h7M11 20h4' stroke='%23261f18' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='5.5' fill='%23fffdf9' stroke='%238b5e3c' stroke-width='2.2'/%3E%3Cpath d='M28 27l3.5 3.5' stroke='%238b5e3c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Soft Beige Atmospheric Shapes -->
+  <div class="ambient-bg noprint" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Sticky Curved Top Navbar -->
+  <header class="navbar noprint">
+    <div class="navbar-inner">
+      <a href="#sec-hero" class="brand nav-scroll-link" data-target="sec-hero">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="5" y="4" width="18" height="25" rx="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9.5 11H18.5M9.5 15.5H18.5M9.5 20H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="24.5" cy="23.5" r="6.5" fill="var(--card)" stroke="var(--ac)" stroke-width="2" />
+            <path d="M29.2 28.2L32.5 31.5" stroke="var(--ac)" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name serif">PaperLens</span>
+          <span class="brand-tag">Research Studio</span>
+        </div>
+      </a>
+
+      <!-- Feature Section Scroll Links -->
+      <nav class="nav-links" aria-label="Page Sections">
+        <a href="#sec-hero" class="nav-link active" data-target="sec-hero">Overview</a>
+        <a href="#sec-papers" class="nav-link" data-target="sec-papers">1 · Papers <span class="nav-count" id="paperCountBadge">3</span></a>
+        <a href="#sec-summaries" class="nav-link" data-target="sec-summaries">2 · Summaries</a>
+        <a href="#sec-compare" class="nav-link" data-target="sec-compare">3 · Compare</a>
+        <a href="#sec-report" class="nav-link" data-target="sec-report">4 · Report</a>
+      </nav>
+
+      <!-- Quick Search -->
+      <div class="search-pill">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7" />
+          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="globalSearchInput" placeholder="Search papers or terms…" aria-label="Search papers and keywords">
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll-Down Multi-Section Page -->
+  <main class="page-wrap">
+    <!-- Section 0: Curved Hero + Clickable Feature Cards -->
+    <section id="sec-hero" class="section hero-section noprint" data-section="sec-hero">
+      <div class="hero-card reveal visible">
+        <div class="hero-content">
+          <span class="eyebrow-pill">Automatic Research Paper Summarization &amp; Report Generation</span>
+          <h1 class="serif">Read Less Noise.<br>Capture Every Key Finding.</h1>
+          <p class="hero-desc">
+            Add multiple research papers, extract methods, quantitative metrics, and limitations, inspect cross-paper similarity, and export a structured review report — all smoothly in one workspace.
+          </p>
+          <div class="row">
+            <button type="button" class="btn btn-lg" id="heroStartBtn">Start With Papers ↓</button>
+            <button type="button" class="btn soft btn-lg" id="heroJumpReportBtn">Jump to Report →</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="float-card fc-back">
+            <div class="fc-line w70"></div>
+            <div class="fc-line w90"></div>
+            <div class="fc-line w50"></div>
+          </div>
+          <div class="float-card fc-front">
+            <div class="fc-head">
+              <span class="fc-dot"></span>
+              <span>Key Findings · 68% Condensed</span>
+            </div>
+            <div class="fc-line w90"></div>
+            <div class="fc-line w80"></div>
+            <div class="fc-pills">
+              <span>28.4 BLEU</span>
+              <span>93.2 F1</span>
+              <span>39.5 ROUGE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clickable Feature Cards (Click -> Smooth Scroll Down to Section) -->
+      <div class="feature-grid">
+        <button type="button" class="feature-card reveal" data-scroll-to="sec-papers" style="--d:0">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <rect x="5" y="3" width="14" height="18" rx="3.5" stroke="currentColor" stroke-width="1.7" />
+              <path d="M9 8.5h6M9 12.5h6M9 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>1 · Paper Workspace</h3>
+          <p>Paste abstracts, drag &amp; drop files, or load curated sample research packs.</p>
+          <span class="feature-cta">Explore section ↓</span>
+        </button>
+
+        <button type="button" class="feature-card reveal" data-scroll-to="sec-summaries" style="--d:1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M4 7h16M4 12h11M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="17.5" cy="15.5" r="3" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </div>
+          <h3>2 · Smart Summaries</h3>
+          <p>Focus on Methods, Findings, or Metrics with sentence pinning &amp; compression gauges.</p>
+          <span class="feature-cta">Explore section ↓</span>
+        </button>
+
+        <button type="button" class="feature-card reveal" data-scroll-to="sec-compare" style="--d:2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <circle cx="6.5" cy="7" r="2.8" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="17.5" cy="7" r="2.8" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="12" cy="17.5" r="2.8" stroke="currentColor" stroke-width="1.7" />
+              <path d="M9 7.8h6M7.8 9.4l3 5.7M16.2 9.4l-3 5.7" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </div>
+          <h3>3 · Compare &amp; Network</h3>
+          <p>Side-by-side matrix, cosine similarity network graph, and shared themes.</p>
+          <span class="feature-cta">Explore section ↓</span>
+        </button>
+
+        <button type="button" class="feature-card reveal" data-scroll-to="sec-report" style="--d:3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M7 3.5h7l4.5 4.5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z" stroke="currentColor" stroke-width="1.7" />
+              <path d="M14 3.5V8h4.5M9 12.5h6M9 16h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>4 · Report Studio</h3>
+          <p>Customize tone &amp; sections, then export Markdown, HTML, or Print to PDF.</p>
+          <span class="feature-cta">Explore section ↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Soft Curved Wave Divider -->
+    <div class="curve-divider noprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path d="M0,30 C320,65 880,-5 1200,30 L1200,60 L0,60 Z" fill="var(--section-tint)" />
+      </svg>
+    </div>
+
+    <!-- Section 1: Papers Input -->
+    <section id="sec-papers" class="section section-band noprint" data-section="sec-papers">
+      <div class="section-head reveal">
+        <div>
+          <span class="sec-kicker">Step 01</span>
+          <h2 class="serif">Research Papers Workspace</h2>
+          <p class="mu">Paste abstracts or full paper sections, upload text files, or switch sample packs below.</p>
+        </div>
+        <button type="button" class="btn" id="analyzeScrollBtn">Analyze &amp; View Summaries ↓</button>
+      </div>
+      <div id="papersMount"></div>
+    </section>
+
+    <!-- Section 2: Summaries & Key Findings -->
+    <section id="sec-summaries" class="section noprint" data-section="sec-summaries">
+      <div class="section-head reveal">
+        <div>
+          <span class="sec-kicker">Step 02</span>
+          <h2 class="serif">Summaries &amp; Key Findings</h2>
+          <p class="mu">Adjust summary length, shift extraction focus, spotlight keywords, or pin specific sentences.</p>
+        </div>
+        <button type="button" class="btn soft" data-scroll-to="sec-compare">Compare Papers ↓</button>
+      </div>
+      <div id="summariesMount"></div>
+    </section>
+
+    <!-- Section 3: Compare & Similarity Network -->
+    <section id="sec-compare" class="section section-band noprint" data-section="sec-compare">
+      <div class="section-head reveal">
+        <div>
+          <span class="sec-kicker">Step 03</span>
+          <h2 class="serif">Cross-Paper Comparison &amp; Similarity</h2>
+          <p class="mu">Inspect structured differences, interactive cosine similarity network, and shared corpus themes.</p>
+        </div>
+        <button type="button" class="btn soft" data-scroll-to="sec-report">Open Report Studio ↓</button>
+      </div>
+      <div id="compareMount"></div>
+    </section>
+
+    <!-- Section 4: Report Studio -->
+    <section id="sec-report" class="section" data-section="sec-report">
+      <div class="section-head reveal noprint">
+        <div>
+          <span class="sec-kicker">Step 04</span>
+          <h2 class="serif">Structured Report Studio</h2>
+          <p class="mu">Tailor title, tone, and sections live, then export your literature review report.</p>
+        </div>
+        <button type="button" class="btn ghost" data-scroll-to="sec-hero">Back to Top ↑</button>
+      </div>
+      <div id="reportMount"></div>
+    </section>
+  </main>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="fab-top noprint" id="fabTopBtn" aria-label="Scroll back to top" title="Back to top">↑</button>
+
+  <!-- Smooth Analysis Pipeline Overlay -->
+  <div class="pipeline-overlay noprint" id="pipelineOverlay" aria-hidden="true">
+    <div class="pipeline-card">
+      <div class="pipeline-spinner"></div>
+      <h3 class="serif">Synthesizing Research Corpus</h3>
+      <p class="mu">Updating summaries, key findings &amp; comparison graphs…</p>
+      <ul class="pipeline-steps" id="pipelineSteps">
+        <li data-step="0"><span class="p-dot"></span> Segmenting sentences &amp; filtering stopwords</li>
+        <li data-step="1"><span class="p-dot"></span> Computing corpus-wide TF-IDF vectors</li>
+        <li data-step="2"><span class="p-dot"></span> Extracting methods, findings &amp; metrics</li>
+        <li data-step="3"><span class="p-dot"></span> Building similarity network &amp; report</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack noprint" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
